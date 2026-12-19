@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Analista Ralf & Co.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+<script>document.write('<script src="data/panel.js?t=' + Date.now() + '"><\/script>');</script>
+<style>
+  :root {
+    --bg: #0C0C0C; --side: #151515; --card: #181818; --el: #1F1F1F; --el2: #2A2A2A;
+    --line: rgba(255,255,255,.07); --line2: rgba(255,255,255,.16);
+    --tx: #EDEDED; --mut: #9A9A9A; --dim: #7C7C7C;
+    --lime: #B5FE4D; --amber: #FFB14A;
+    --r: 22px; --dm: 'Silkscreen', 'VT323', ui-monospace, Consolas, monospace;
+    --sans: 'Plus Jakarta Sans', Inter, system-ui, 'Segoe UI', sans-serif;
+  }
+  * { box-sizing: border-box; } [hidden] { display: none !important; }
+  html, body { margin: 0; background: #070707; color: var(--tx); font-family: var(--sans); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+  body { padding: 14px 14px 104px; font-size: 14px; line-height: 1.5; }
+  a { color: inherit; } p { margin: 0; } h1, h2 { margin: 0; text-wrap: balance; }
+  .dm { font-family: var(--dm); font-weight: 400; } .lime { color: var(--lime); } .amber { color: var(--amber); } .mut { color: var(--mut); }
+  svg.lucide { width: 16px; height: 16px; flex-shrink: 0; }
+  :focus-visible { outline: 2px solid var(--lime); outline-offset: 2px; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .app { display: grid; grid-template-columns: 252px minmax(0, 1fr); gap: 14px; max-width: 1520px; margin: 0 auto; background: var(--bg); border: 1px solid var(--line); border-radius: 28px; padding: 12px; min-height: calc(100vh - 120px); }
+  .main { min-width: 0; display: flex; flex-direction: column; gap: 14px; padding: 4px; }
+  .view { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+  .side { background: var(--side); border-radius: var(--r); padding: 18px 14px; display: flex; flex-direction: column; gap: 10px; position: sticky; top: 14px; align-self: start; max-height: calc(100vh - 28px); overflow-y: auto; scrollbar-width: thin; }
+  .brand { display: flex; align-items: center; gap: 10px; padding: 0 4px 6px; } .brand b, .brand small { display: block; } .brand small { color: var(--mut); font-size: 11px; }
+  .logo { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; border: 2px dashed var(--tx); flex-shrink: 0; }
+  .lbl { color: var(--dim); font-size: 12px; font-weight: 600; margin: 8px 6px 0; }
+  .prod { display: flex; align-items: center; gap: 10px; width: 100%; padding: 7px 8px; border-radius: 12px; border: 1px solid transparent; background: none; color: var(--mut); font: 600 13px var(--sans); cursor: pointer; text-align: left; }
+  .prod:hover { background: rgba(255,255,255,.05); color: var(--tx); } .prod.on { background: var(--el); border-color: rgba(181,254,77,.45); color: var(--tx); }
+  .prod img { width: 30px; height: 30px; border-radius: 9px; object-fit: cover; } .prod .dm { margin-left: auto; font-size: 12px; white-space: nowrap; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 36px; padding: 0 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--el); color: var(--tx); font: 600 12.5px var(--sans); cursor: pointer; text-decoration: none; white-space: nowrap; transition: background .15s, transform .08s; }
+  .btn:hover { background: var(--el2); border-color: var(--line2); } .btn:active { transform: scale(.96); } .btn:disabled { opacity: .5; cursor: not-allowed; }
+  .btn-lime { background: var(--lime); color: #0b0b0b; border-color: transparent; } .btn-lime:hover { background: #c9ff78; }
+  .busy svg { animation: spin 1s linear infinite; }
+  .topbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; } .topbar .acts { display: flex; flex-wrap: wrap; gap: 8px; margin-left: auto; }
+  .chip { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 12px; border-radius: 11px; border: 1px solid var(--line); background: var(--el); font: 600 12px var(--sans); color: var(--mut); cursor: pointer; } .chip:hover { border-color: var(--line2); }
+  .ping { width: 8px; height: 8px; border-radius: 50%; background: var(--dim); flex-shrink: 0; } .ping.ok { background: var(--lime); box-shadow: 0 0 0 4px rgba(181,254,77,.15); }
+  .alert { display: flex; gap: 12px; padding: 14px 16px; border-radius: 18px; border: 1px solid; font-size: 13px; } .alert b { color: #fff; } .alert svg { margin-top: 2px; }
+  .bad { background: rgba(239,68,68,.08); border-color: rgba(239,68,68,.35); color: #ffb3b3; } .warn { background: rgba(232,133,3,.08); border-color: rgba(232,133,3,.35); color: #ffd199; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 18px; min-width: 0; }
+  .card > h2, .head h2 { font-size: 15px; font-weight: 700; } .card > h2 { margin-bottom: 12px; }
+  .head { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+  .row2 { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 14px; align-items: start; }
+  .tabs { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding: 2px; }
+  .tabs button { flex-shrink: 0; } .tabs .on { border-color: rgba(181,254,77,.5); color: var(--tx); background: rgba(181,254,77,.08); }
+  .hero { display: flex; gap: 22px; align-items: center; padding: 8px 4px; } .hero img { width: 116px; height: 116px; border-radius: 22px; object-fit: cover; border: 1px solid var(--line); }
+  .hero h1 { font-size: 20px; font-weight: 600; } .big { font-size: clamp(44px, 7vw, 76px); line-height: 1.05; color: #fff; } .hero-n { display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: baseline; }
+  .gap { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; } .gap .card { border-radius: 18px; padding: 14px 16px; } .gap .dm { font-size: 24px; line-height: 1.2; display: block; margin: 4px 0 2px; overflow-wrap: anywhere; } .gap small { color: var(--mut); font-size: 12px; overflow-wrap: anywhere; }
+  .radio { background: linear-gradient(180deg, #1f2a12 0%, #151515 100%); border-color: rgba(181,254,77,.25); }
+  .ord { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; } .ord li { display: flex; gap: 12px; align-items: flex-start; }
+  .ord input { appearance: none; width: 22px; height: 22px; margin: 0; border-radius: 7px; border: 2px solid var(--dim); flex-shrink: 0; cursor: pointer; display: grid; place-items: center; }
+  .ord input:checked { background: var(--lime); border-color: var(--lime); } .ord input:checked::after { content: '✓'; color: #0b0b0b; font-weight: 800; font-size: 13px; } .ord input:checked + label { color: var(--dim); text-decoration: line-through; } .ord label { cursor: pointer; }
+  .hook { display: grid; gap: 14px; } .hook small { color: var(--mut); font-size: 12px; display: block; } .hook .t { display: flex; gap: 10px; align-items: flex-start; justify-content: space-between; font-weight: 600; font-size: 15px; } .hook .btn { min-height: 32px; padding: 0 10px; }
+  .scroll { overflow-x: auto; } table { width: 100%; border-collapse: collapse; font-size: 13px; } th { text-align: left; color: var(--mut); font-weight: 600; font-size: 12px; padding: 0 10px 8px; white-space: nowrap; } td { padding: 10px; border-top: 1px solid var(--line); }
+  td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; } td.p { font-family: var(--dm); font-size: 15px; width: 52px; white-space: nowrap; } tr.us td { background: rgba(181,254,77,.08); } .ti { min-width: 210px; overflow-wrap: anywhere; } .ti a { text-decoration: none; font-weight: 600; } .ti a:hover, .link:hover { text-decoration: underline; } .ti small { display: block; color: var(--mut); }
+  .link { background: none; border: 0; color: var(--tx); font: 600 13px var(--sans); padding: 4px 0; cursor: pointer; text-align: left; }
+  .cmp td:first-child { color: var(--mut); } .words { display: flex; flex-wrap: wrap; gap: 6px; } .words span { background: var(--el); border: 1px solid var(--line); border-radius: 9px; padding: 4px 10px; font-size: 12.5px; font-weight: 600; }
+  .bars { display: flex; align-items: flex-end; gap: 6px; height: 150px; } .bars div { flex: 1; max-width: 64px; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; height: 100%; font-size: 11px; color: var(--mut); gap: 4px; } .bars i { display: block; width: 100%; background: var(--lime); border-radius: 6px 6px 2px 2px; min-height: 2px; }
+  .notes { margin: 0; padding-left: 18px; color: var(--mut); font-size: 13px; display: grid; gap: 6px; }
+  .key { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; } .key input { flex: 1 1 260px; min-width: 0; min-height: 40px; background: var(--el); color: var(--tx); border: 1px solid var(--line2); border-radius: 12px; padding: 0 14px; font: 500 14px var(--sans); }
+  .dock { position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); display: flex; gap: 6px; padding: 8px; border-radius: 20px; background: rgba(21,21,21,.96); border: 1px solid var(--line2); z-index: 5; box-shadow: 0 12px 40px rgba(0,0,0,.5); }
+  .dock .btn { min-height: 44px; } .dock .on { background: var(--el2); border-color: var(--line2); }
+  #toast { position: fixed; bottom: 92px; left: 50%; transform: translateX(-50%); background: var(--lime); color: #0b0b0b; font-weight: 700; padding: 10px 16px; border-radius: 12px; z-index: 9; width: max-content; max-width: 90vw; }
+  @media (max-width: 1000px) { .app { grid-template-columns: minmax(0, 1fr); } .side { display: none; } .row2 { grid-template-columns: minmax(0, 1fr); } }
+  @media (min-width: 1001px) { #prodTabs { display: none; } }
+  @media (max-width: 640px) {
+    body { padding: 8px 8px 100px; } .app { border-radius: 22px; padding: 10px; } .hero { gap: 14px; align-items: flex-start; } .hero img { width: 76px; height: 76px; }
+    .gap { grid-template-columns: minmax(0, 1fr); } .topbar .acts { margin-left: 0; width: 100%; } .topbar .acts > * { flex: 1; }
+    .dock { left: 8px; right: 8px; transform: none; } .dock .btn { flex: 1; flex-direction: column; gap: 2px; font-size: 11px; padding: 6px 2px; min-height: 50px; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side" aria-label="Productos">
+    <div class="brand"><span class="logo"><i data-lucide="flag"></i></span><div><b>Analista</b><small>Ralf & Co. en EE. UU.</small></div></div>
+    <div class="lbl">Tus productos</div><div id="sideList"></div>
+  </aside>
+  <main class="main">
+    <header class="topbar">
+      <span id="cuando" class="mut"></span>
+      <div class="acts">
+        <button type="button" class="chip" id="motor"><span class="ping"></span><span>Revisando motor</span></button>
+        <button type="button" class="btn btn-lime" id="actualizar" disabled><i data-lucide="refresh-cw"></i><span>Actualizar ahora</span></button>
+      </div>
+    </header>
+    <div id="aviso" role="status" hidden></div>
+    <div id="vista" class="view"></div>
+  </main>
+</div>
+<nav class="dock" aria-label="Secciones">
+  <button type="button" class="btn" data-v="carrera"><i data-lucide="flag"></i>Carrera</button>
+  <button type="button" class="btn" data-v="meta"><i data-lucide="smartphone"></i>Meta</button>
+  <button type="button" class="btn" data-v="mercado"><i data-lucide="shopping-bag"></i>Mercado</button>
+  <button type="button" class="btn" data-v="puestos"><i data-lucide="list-ordered"></i>Puestos</button>
+  <button type="button" class="btn" data-v="videos"><i data-lucide="play"></i>Videos</button>
+  <button type="button" class="btn" data-v="conexion"><i data-lucide="plug"></i>Conexión</button>
+</nav>
+<div id="toast" role="status" hidden></div>
+<script>
+(function () {
+  'use strict';
+  var D = window.ANALISTA, $ = function (id) { return document.getElementById(id); };
+  var S = { v: 'carrera', p: null, q: null, red: 'Instagram', tienda: 'pinterest', motor: null, nube: false };
+  var NUBE = /\.github\.io$/.test(location.hostname), LLAVE = 'hunter-gh-token', REPO = location.hostname.split('.')[0] + '/' + location.pathname.split('/')[1];
+  var N = D ? D.negocios : [];
+  function e(x) { return String(x == null ? '' : x).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function num(n) { return n == null ? 'sin dato' : Number(n).toLocaleString('en-US'); }
+  function corto(n) { return n == null ? 'sin dato' : n >= 1e6 ? (n / 1e6).toFixed(n < 1e7 ? 1 : 0) + ' M' : n >= 1e4 ? Math.round(n / 1e3) + ' mil' : num(n); }
+  function tiempo(s) { return s == null ? 'sin dato' : Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2); }
+  function plural(n, uno, varios) { return n + ' ' + (n === 1 ? uno : varios); }
+  function edad(d) { return d == null ? 'sin dato' : d < 1 ? 'hoy' : d < 30 ? plural(d, 'día', 'días') : d < 365 ? plural(Math.floor(d / 30), 'mes', 'meses') : plural(Math.floor(d / 365), 'año', 'años'); }
+  function P(n) { return n ? 'P' + n : '+40'; }
+  function url(v) { return 'https://www.youtube.com/' + (v.short ? 'shorts/' : 'watch?v=') + encodeURIComponent(v.id); }
+  function web(u) { return /^https:\/\//.test(u || '') ? e(u) : '#'; }
+  function mejor(n) { return n.frases.reduce(function (m, f) { return f.posicion && (!m || f.posicion < m) ? f.posicion : m; }, null); }
+  function neg() { return N.filter(function (n) { return n.id === S.p; })[0] || N[0]; }
+  function marcas() { try { return JSON.parse(localStorage.getItem('analista_hechas')) || {}; } catch (x) { return {}; } }
+  function toast(t) { var b = $('toast'); b.textContent = t; b.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(function () { b.hidden = true; }, 3500); }
+
+  function productos(cls) {
+    return N.map(function (n) {
+      var m = mejor(n);
+      return '<button type="button" class="' + cls + (n.id === S.p ? ' on' : '') + '" data-p="' + e(n.id) + '">' +
+        (cls === 'prod' ? '<img src="' + e(n.imagen) + '" alt="">' : '') + '<span>' + e(n.nombre.replace('™', '')) + '</span><span class="dm ' + (S.v !== 'meta' && m && m <= 10 ? 'lime' : '') + '">' + (S.v === 'meta' && n.meta ? (n.meta[S.red].videos.length ? corto(n.meta[S.red].tipicas) : '–') : P(m)) + '</span></button>';
+    }).join('');
+  }
+
+  function orden(lista) {
+    var h = marcas();
+    return '<ol class="ord">' + lista.map(function (o, i) {
+      var k = o.q + '|' + o.t, id = 'o' + i;
+      return '<li><input type="checkbox" id="' + id + '" data-k="' + e(k) + '"' + (h[k] ? ' checked' : '') + '><label for="' + id + '">' + (o.n ? '<b>' + e(o.n) + '</b><br>' : '') + e(o.t) + '</label></li>';
+    }).join('') + '</ol>';
+  }
+
+  function fila(et, a, b, bien) { return '<tr><td>' + et + '</td><td class="n' + (bien === true ? ' lime' : bien === false ? ' amber' : '') + '">' + a + '</td><td class="n">' + b + '</td></tr>'; }
+  function palabras(lista) { return '<div class="words">' + lista.map(function (w) { return '<span>' + e(w) + '</span>'; }).join('') + '</div>'; }
+
+  function historia(f) {
+    var h = f.historia || [];
+    if (h.length < 2) return '';
+    var W = 900, H = 160, x = function (i) { return 40 + i * (W - 56) / (h.length - 1); }, y = function (p) { return 12 + (Math.min(p || 41, 41) - 1) * (H - 24) / 40; };
+    var d = h.map(function (a, i) { return (i ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(a.puesto).toFixed(1); }).join('');
+    var vistos = h.filter(function (a) { return a.puesto; }).map(function (a) { return a.puesto; });
+    var lo = Math.min.apply(0, vistos), hi = Math.max.apply(0, vistos);
+    var txt = vistos.length ? 'En ' + h.length + ' mediciones salimos ' + plural(vistos.length, 'vez', 'veces') + (lo === hi ? ', en el puesto ' + lo : ', entre el puesto ' + lo + ' y el ' + hi) + '.' : 'En ' + h.length + ' mediciones todavía no salimos entre los primeros 40.';
+    return '<section class="card"><h2>Cómo se ha movido nuestro puesto</h2><svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" role="img" aria-label="' + e(txt) + '">' +
+      [1, 10, 20, 40].map(function (p) { return '<line x1="40" x2="' + (W - 8) + '" y1="' + y(p) + '" y2="' + y(p) + '" stroke="rgba(255,255,255,.09)"/><text x="0" y="' + (y(p) + 4) + '" fill="#9A9A9A" font-size="12">P' + p + '</text>'; }).join('') +
+      '<path d="' + d + '" fill="none" stroke="#B5FE4D" stroke-width="2.5" stroke-linejoin="round"/>' +
+      h.map(function (a, i) { return '<circle cx="' + x(i) + '" cy="' + y(a.puesto) + '" r="4.5" fill="' + (a.puesto ? '#B5FE4D' : '#181818') + '" stroke="#B5FE4D"><title>' + e(a.fecha.slice(0, 16).replace('T', ' ')) + ': ' + (a.puesto ? 'puesto ' + a.puesto : 'fuera de los 40') + '</title></circle>'; }).join('') +
+      '</svg><p class="mut">' + txt + '</p></section>';
+  }
+
+  function vCarrera() {
+    var n = neg(), f = n.frases.filter(function (x) { return x.q === S.q; })[0] || n.frases[0];
+    var h = '<div class="tabs" id="prodTabs">' + productos('chip') + '</div>';
+    if (!f) return h + '<div class="alert bad">No se pudo consultar YouTube para este producto. Pulsa «Actualizar ahora».</div>';
+    S.q = f.q;
+    if (n.pausar) h += '<div class="alert bad"><i data-lucide="circle-pause"></i><div><b>El Hunter recomienda pausar la promoción de ' + e(n.nombre) + '.</b> Aquí ves cómo va, pero conviene poner el esfuerzo en otro producto. No lo borres de Shopify.</div></div>';
+    h += '<div class="tabs" aria-label="Búsquedas">' + n.frases.map(function (x) { return '<button type="button" class="chip' + (x === f ? ' on' : '') + '" data-q="' + e(x.q) + '"><i data-lucide="search"></i>' + e(x.q) + '<span class="dm">' + P(x.posicion) + '</span></button>'; }).join('') + '</div>';
+    var c = f.carro, g = f.top[0], hay = n.redes.YouTube.videos.length;
+    var sub = f.posicion === 1 ? 'Vas en primer lugar. A defenderlo.' : f.posicion ? 'Meta siguiente: ' + (f.meta === 1 ? 'el primer lugar' : 'los primeros ' + f.meta) : hay ? 'Aún no salimos entre los primeros ' + f.revisados : 'Todavía no hay videos de este producto';
+    h += '<section class="hero"><img src="' + e(n.imagen) + '" alt="' + e(n.nombre) + '"><div><h1>' + e(n.nombre) + ' en “' + e(f.q) + '”</h1><div class="hero-n"><span class="big dm">' + P(f.posicion) + '</span><span class="mut">' + sub + '</span></div></div></section>';
+    h += '<section class="gap">' +
+      (f.adelante ? '<div class="card"><small>El que va justo adelante (P' + f.adelante.pos + ')</small><span class="dm">' + corto(f.adelante.vistas) + '</span><small>vistas: ' + e(f.adelante.titulo) + '</small></div>'
+        : f.posicion ? '<div class="card"><small>El que va justo adelante</small><span class="dm">Nadie</span><small>Vas primero</small></div>'
+        : '<div class="card"><small>El que cierra el top 10</small><span class="dm">' + corto(f.rival_meta.vistas) + '</span><small>vistas: ' + e(f.rival_meta.titulo) + '</small></div>') +
+      '<div class="card"><small>Vistas que faltan para el nivel del top 10</small><span class="dm ' + (f.faltan_vistas ? 'amber' : 'lime') + '">' + (f.faltan_vistas ? num(f.faltan_vistas) : 'Ya llegaste') + '</span><small>El video típico del top 10 tiene ' + num(f.tipicas) + (f.debil ? '. El más bajito, en P' + f.debil.pos + ', tiene ' + num(f.debil.vistas) : '') + '</small></div>' +
+      '<div class="card"><small>El primer lugar (P1)</small><span class="dm">' + corto(g.vistas) + '</span><small>vistas: ' + e(g.titulo) + '</small></div></section>';
+    h += '<div class="row2"><section class="card radio"><h2>Radio del ingeniero</h2>' + orden(f.ordenes.map(function (t) { return { q: f.q, t: t }; })) + '</section>';
+    h += '<section class="card"><h2>Para tu próximo video</h2><div class="hook">' +
+      [['Título', f.titulo], ['Texto en pantalla', f.texto]].map(function (x) { return '<div><small>' + x[0] + '</small><div class="t"><span>' + e(x[1]) + '</span><button type="button" class="btn" data-copia="' + e(x[1]) + '"><i data-lucide="copy"></i>Copiar</button></div></div>'; }).join('') +
+      '<div><small>Primeros 2 segundos</small>' + e(f.ver) + '.</div></div></section></div>';
+    h += '<section class="card"><div class="head"><h2>Los 10 primeros en YouTube</h2><div class="words"><a class="btn" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=' + encodeURIComponent(f.q) + '&gl=US&hl=en">Ver en YouTube</a><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/search?q=' + encodeURIComponent(f.q) + '&gl=us&hl=en">Ver en Google</a></div></div><div class="scroll"><table><thead><tr><th></th><th>Video</th><th class="n">Vistas</th><th class="n">Por día</th><th class="n">Publicado hace</th></tr></thead><tbody>';
+    var lista = f.top.slice(); if (f.posicion > 10) lista.push(c);
+    h += lista.map(function (v) {
+      var us = f.posicion && v.pos === f.posicion;
+      return '<tr' + (us ? ' class="us"' : '') + '><td class="p">' + P(v.pos) + '</td><td class="ti"><a target="_blank" rel="noopener" href="' + url(v) + '">' + e(v.titulo) + '</a><small>' + (us ? 'Nosotros' : e(v.canal || 'Short')) + (v.suscriptores != null ? ' · ' + corto(v.suscriptores) + ' suscriptores' : '') + '</small></td><td class="n">' + corto(v.vistas) + '</td><td class="n">' + corto(v.por_dia) + '</td><td class="n">' + edad(v.dias) + '</td></tr>';
+    }).join('') + '</tbody></table></div></section>';
+    h += '<div class="row2"><section class="card"><h2>' + (c ? 'Nuestro video contra el top 10' : 'Lo que tienen los 10 primeros') + '</h2>';
+    if (c) h += '<p class="mut" style="margin-bottom:10px">' + (f.posicion ? 'El que ya sale' : 'El que más se parece a esta búsqueda') + ': <a target="_blank" rel="noopener" href="' + url(c) + '">' + e(c.titulo) + '</a></p>';
+    h += '<table class="cmp"><thead><tr><th></th><th class="n">Nosotros</th><th class="n">Top 10</th></tr></thead><tbody>' +
+      fila('Vistas', c ? corto(c.vistas) : 'sin video', corto(f.tipicas), c ? c.vistas >= f.tipicas : null) +
+      fila('Vistas por día', c ? corto(c.por_dia) : 'sin video', corto(f.tipicas_dia), c && c.por_dia != null && f.tipicas_dia != null ? c.por_dia >= f.tipicas_dia : null) +
+      fila('Frase exacta en el título', c ? (f.frase_en_titulo ? 'Sí' : 'No') : 'sin video', f.exactos + ' de 10', c ? f.frase_en_titulo : null) +
+      fila('Duración', c ? tiempo(c.segundos) : 'sin video', tiempo(f.segundos), null) + '</tbody></table></section>';
+    h += '<section class="card"><h2>Palabras para subir</h2>' + (n.faltantes.length ? '<p class="mut" style="margin-bottom:8px">Los de arriba las usan y nosotros no:</p>' + palabras(n.faltantes) : '') +
+      (f.sugerencias.length ? '<p class="mut" style="margin:14px 0 8px">Lo que la gente escribe en YouTube:</p>' + palabras(f.sugerencias) : '') + '</section></div>';
+    return h + historia(f);
+  }
+
+  function vMeta() {
+    var n = neg(), h = '<div class="tabs" id="prodTabs">' + productos('chip') + '</div>', red = S.red;
+    if (!n.meta) return h + '<div class="alert warn">Esta medición se hizo antes de agregar Instagram y Facebook. Pulsa «Actualizar ahora».</div>';
+    var r = n.meta[red], v = r.videos, g = v[0], M = D.meta, hay = function (k) { return v.some(function (x) { return x[k] != null; }); };
+    if (/^error/.test(M.estado)) h += '<div class="alert bad"><i data-lucide="unplug"></i><div><b>Meta no respondió.</b> ' + e(M.estado.slice(7)) + ' Mientras tanto ves los datos del Multi-Account Hub.</div></div>';
+    if (n.pausar) h += '<div class="alert bad"><i data-lucide="circle-pause"></i><div><b>El Hunter recomienda pausar la promoción de ' + e(n.nombre) + '.</b> Pon el esfuerzo en otro producto. No lo borres de Shopify.</div></div>';
+    h += '<div class="tabs" aria-label="Red">' + ['Instagram', 'Facebook'].map(function (x) { return '<button type="button" class="chip' + (x === red ? ' on' : '') + '" data-red="' + x + '">' + x + '<span class="dm">' + corto(n.redes[x].vistas) + '</span></button>'; }).join('') + '</div>';
+    h += '<section class="hero"><img src="' + e(n.imagen) + '" alt="' + e(n.nombre) + '"><div><h1>' + e(n.nombre) + ' en ' + red + '</h1><div class="hero-n"><span class="big dm">' + (r.puesto ? 'P' + r.puesto : 'Sin reels') + '</span><span class="mut">' + (r.puesto ? 'de ' + r.de + ' entre nuestros productos' : 'Falta publicar el primero') + '</span></div></div></section>';
+    var dif = r.tipicas_rival == null ? null : r.tipicas_rival - r.tipicas;
+    h += '<section class="gap"><div class="card"><small>Nuestro reel típico</small><span class="dm">' + corto(v.length ? r.tipicas : null) + '</span><small>vistas, con ' + plural(v.length, 'reel', 'reels') + ' y ' + plural(n.redes[red].seguidores, 'seguidor', 'seguidores') + '</small></div>' +
+      '<div class="card"><small>Nuestro mejor reel</small><span class="dm">' + corto(g && g.vistas) + '</span><small>' + (g ? 'vistas: ' + e(g.titulo.slice(0, 90)) : 'Todavía no hay') + '</small></div>' +
+      (red === 'Instagram' ? '<div class="card"><small>Vistas que faltan para el rival típico</small><span class="dm ' + (dif > 0 ? 'amber' : dif == null ? '' : 'lime') + '">' + (dif == null ? 'sin dato' : dif > 0 ? num(dif) : 'Ya llegaste') + '</span><small>' + (dif != null ? 'Su reel típico tiene ' + num(r.tipicas_rival) : M.estado !== 'ok' ? 'Se llena al conectar Meta' : r.rivales.length ? 'Meta no entrega las vistas de estos rivales' : 'Faltan rivales en el radar de este producto') + '</small></div>'
+        : '<div class="card"><small>Reels con la frase que la gente busca</small><span class="dm ' + (r.con_frase ? 'lime' : 'amber') + '">' + r.con_frase + ' de ' + v.length + '</span><small>Frase principal: ' + e(r.q) + '</small></div>') + '</section>';
+    h += '<div class="row2"><section class="card radio"><h2>Radio del ingeniero</h2>' + orden(r.ordenes.map(function (t) { return { q: red + n.id, t: t }; })) + '</section><section class="card"><h2>Para tu próximo reel</h2><div class="hook">' +
+      [['Primera línea de la descripción', r.titulo], ['Texto en pantalla', r.texto]].map(function (x) { return '<div><small>' + x[0] + '</small><div class="t"><span>' + e(x[1]) + '</span><button type="button" class="btn" data-copia="' + e(x[1]) + '"><i data-lucide="copy"></i>Copiar</button></div></div>'; }).join('') +
+      '<div><small>Primeros 2 segundos</small>' + e(r.ver) + '.</div></div></section></div>';
+    if (v.length) {
+      var col = [['alcance', 'Personas'], ['likes', 'Likes'], ['comentarios', 'Comentarios'], ['guardados', 'Guardados'], ['compartidos', 'Compartidos'], ['segundos_vistos', 'Segundos vistos'], ['se_van', 'Se van al inicio']].filter(function (c) { return hay(c[0]); });
+      h += '<section class="card"><h2>Nuestros reels en ' + red + '</h2><div class="scroll"><table><thead><tr><th>Reel</th><th class="n">Vistas</th>' + col.map(function (c) { return '<th class="n">' + c[1] + '</th>'; }).join('') + '</tr></thead><tbody>' +
+        v.map(function (x) { return '<tr><td class="ti"><a target="_blank" rel="noopener" href="' + web(x.url) + '">' + e(x.titulo.slice(0, 110)) + '</a><small>' + e(x.fecha.split('-').reverse().join('/')) + (x.frase ? ' · usa la frase buscada' : '') + '</small></td><td class="n">' + num(x.vistas) + '</td>' + col.map(function (c) { var d = x[c[0]]; return '<td class="n">' + (d == null ? 'sin dato' : c[0] === 'se_van' ? Math.round(d) + '%' : num(d)) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div></section>';
+    }
+    if (r.rivales.length) h += '<section class="card"><h2>Rivales en Instagram</h2><div class="scroll"><table><thead><tr><th>Cuenta y su mejor reel</th><th class="n">Seguidores</th><th class="n">Vistas típicas</th><th class="n">Vistas del mejor</th></tr></thead><tbody>' +
+      r.rivales.map(function (x) { return '<tr><td class="ti">@' + e(x.usuario) + (x.mejor ? '<small><a target="_blank" rel="noopener" href="' + web(x.mejor.url) + '">' + e(x.mejor.titulo.slice(0, 110) || 'Ver reel') + '</a></small>' : '') + '</td><td class="n">' + corto(x.seguidores) + '</td><td class="n">' + corto(x.tipicas) + '</td><td class="n">' + corto(x.mejor && x.mejor.vistas) + '</td></tr>'; }).join('') + '</tbody></table></div></section>';
+    if (r.hashtag) h += '<section class="card"><h2>Destacados de #' + e(r.hashtag.nombre) + '</h2><p class="mut" style="margin-bottom:10px">' + (r.hashtag.puesto ? 'Salimos en el puesto ' + r.hashtag.puesto + '.' : 'No salimos entre los ' + r.hashtag.revisados + ' revisados.') + '</p><div class="scroll"><table><tbody>' +
+      r.hashtag.top.map(function (x) { return '<tr' + (x.pos === r.hashtag.puesto ? ' class="us"' : '') + '><td class="p">P' + x.pos + '</td><td class="ti"><a target="_blank" rel="noopener" href="' + web(x.url) + '">' + e(x.titulo || 'Ver publicación') + '</a></td><td class="n">' + num(x.likes) + ' likes</td></tr>'; }).join('') + '</tbody></table></div></section>';
+    var fila2 = N.filter(function (x) { return x.meta[red].puesto; }).sort(function (a, b) { return a.meta[red].puesto - b.meta[red].puesto; });
+    return h + '<section class="card"><h2>Parrilla de nuestros productos en ' + red + '</h2><div class="scroll"><table><thead><tr><th></th><th>Producto</th><th class="n">Reel típico</th><th class="n">Mejor reel</th><th class="n">Total</th></tr></thead><tbody>' +
+      fila2.map(function (x) { var m = x.meta[red]; return '<tr' + (x === n ? ' class="us"' : '') + '><td class="p">P' + m.puesto + '</td><td><button type="button" class="link" data-p="' + e(x.id) + '">' + e(x.nombre) + '</button></td><td class="n">' + num(m.tipicas) + '</td><td class="n">' + num(m.videos[0].vistas) + '</td><td class="n">' + num(x.redes[red].vistas) + '</td></tr>'; }).join('') + '</tbody></table></div></section>';
+  }
+
+  function vMercado() {
+    var n = neg(), h = '<div class="tabs" id="prodTabs">' + productos('chip') + '</div>';
+    if (!n.mercado) return h + '<div class="alert warn">Esta medición se hizo antes de agregar Mercado. Pulsa «Actualizar ahora».</div>';
+    var m = n.mercado[S.tienda], l = m.lideres[0];
+    if (n.pausar) h += '<div class="alert bad"><i data-lucide="circle-pause"></i><div><b>El Hunter recomienda pausar la promoción de ' + e(n.nombre) + '.</b> Empieza con otro producto. No lo borres de Shopify.</div></div>';
+    h += '<div class="tabs" aria-label="Plataforma">' + Object.keys(n.mercado).map(function (k) { return '<button type="button" class="chip' + (k === S.tienda ? ' on' : '') + '" data-tienda="' + k + '"><span class="ping' + (n.mercado[k].activo ? ' ok' : '') + '"></span>' + e(n.mercado[k].nombre) + '</button>'; }).join('') + '</div>';
+    h += '<section class="hero"><img src="' + e(n.imagen) + '" alt="' + e(n.nombre) + '"><div><h1>' + e(n.nombre) + ' en ' + e(m.nombre) + ': “' + e(m.q) + '”</h1><div class="hero-n"><span class="big dm">' + (m.puesto ? 'P' + m.puesto : '–') + '</span><span class="mut">' + (m.puesto ? 'Anotado el ' + e(String(m.fecha).split('-').reverse().join('/')) : m.fecha ? 'No salimos entre los ' + num(m.revisados) + ' revisados' : m.activo ? 'Falta anotar nuestro puesto' : 'Todavía no estamos en esta plataforma') + '</span></div></div></section>';
+    h += '<section class="gap"><div class="card"><small>Nuestra cuenta</small><span class="dm ' + (m.activo ? 'lime' : 'amber') + '">' + (m.activo ? 'Activa' : 'Pendiente') + '</span><small>' + (m.tablero ? 'Tablero: ' + e(m.tablero) : 'Listado gratuito, sin anuncios') + '</small></div>' +
+      '<div class="card"><small>Precio nuestro y del primero</small><span class="dm">' + (m.precio == null ? 'sin dato' : '$' + m.precio.toFixed(2)) + '</span><small>' + (l && typeof l.precio === 'number' ? e(l.vende || 'El primero') + ' cobra $' + l.precio.toFixed(2) : 'Falta anotar al primero') + '</small></div>' +
+      '<div class="card"><small>Clics a nuestra tienda</small><span class="dm">' + num(m.clics) + '</span><small>de ' + num(m.impresiones) + ' veces que nos vieron, según el Hub</small></div></section>';
+    h += '<div class="row2"><section class="card radio"><h2>Radio del ingeniero</h2>' + orden(m.ordenes.map(function (t) { return { q: S.tienda + n.id, t: t }; })) + '</section><section class="card"><h2>' + (S.tienda === 'pinterest' ? 'Para tu próximo pin' : 'Para la ficha del producto') + '</h2><div class="hook">' +
+      [['Título', m.titulo], ['Enlace de la tienda', m.enlace]].filter(function (x) { return x[1]; }).map(function (x) { return '<div><small>' + x[0] + '</small><div class="t"><span style="overflow-wrap:anywhere">' + e(x[1]) + '</span><button type="button" class="btn" data-copia="' + e(x[1]) + '"><i data-lucide="copy"></i>Copiar</button></div></div>'; }).join('') + '</div></section></div>';
+    h += '<section class="card"><div class="head"><h2>Los primeros en ' + e(m.nombre) + '</h2><a class="btn" target="_blank" rel="noopener" href="' + web(m.buscar) + '">Ver la búsqueda</a></div>' + (m.lideres.length ? '<div class="scroll"><table><thead><tr><th></th><th>Producto</th><th>Vende</th><th class="n">Precio</th></tr></thead><tbody>' +
+      m.lideres.map(function (x) { return '<tr' + (x.pos === m.puesto ? ' class="us"' : '') + '><td class="p">P' + e(x.pos) + '</td><td class="ti"><a target="_blank" rel="noopener" href="' + web(x.url) + '">' + e(x.titulo) + '</a></td><td>' + e(x.vende || 'sin dato') + '</td><td class="n">' + (typeof x.precio === 'number' ? '$' + x.precio.toFixed(2) : 'sin dato') + '</td></tr>'; }).join('') + '</tbody></table></div>' : '<p class="mut">Nadie anotado todavía para este producto.</p>') + '</section>';
+    return h;
+  }
+
+  function vPuestos() {
+    var t = D.totales, filas = [];
+    N.forEach(function (n) { n.frases.forEach(function (f) { filas.push([n, f]); }); });
+    filas.sort(function (a, b) { return (a[1].posicion || 99) - (b[1].posicion || 99) || a[1].dificultad - b[1].dificultad; });
+    var h = '<section class="gap">' + [['Primeros 5', t.top5], ['Primeros 10', t.top10], ['Primeros 40', t.aparece]].map(function (x) { return '<div class="card"><small>' + x[0] + '</small><span class="dm">' + x[1] + ' / ' + t.frases + '</span><small>búsquedas donde salimos</small></div>'; }).join('') + '</section>';
+    h += '<section class="card radio"><h2>Qué hacer primero</h2>' + orden(D.plan.map(function (a) { return { q: a.q, n: a.nombre + ' · ' + a.q, t: a.orden }; })) + '</section>';
+    return h + '<section class="card"><h2>Todas las búsquedas</h2><div class="scroll"><table><thead><tr><th>Puesto</th><th>Búsqueda</th><th class="n">Vistas que faltan</th><th class="n">Vistas del primero</th></tr></thead><tbody>' +
+      filas.map(function (x) { var n = x[0], f = x[1]; return '<tr><td class="p ' + (f.posicion && f.posicion <= 10 ? 'lime' : f.posicion ? '' : 'mut') + '">' + P(f.posicion) + '</td><td class="ti"><button type="button" class="link" data-p="' + e(n.id) + '" data-q="' + e(f.q) + '">' + e(f.q) + '</button><small>' + e(n.nombre) + (n.pausar ? ' · en pausa según el Hunter' : '') + '</small></td><td class="n">' + num(f.faltan_vistas) + '</td><td class="n">' + corto(f.top[0].vistas) + '</td></tr>'; }).join('') +
+      '</tbody></table></div></section><section class="card"><h2>Cómo leer esto</h2><ul class="notes">' + D.notas.map(function (x) { return '<li>' + e(x) + '</li>'; }).join('') + '</ul></section>';
+  }
+
+  function vVideos() {
+    var redes = ['YouTube', 'Instagram', 'Facebook'], todos = [], dias = {};
+    N.forEach(function (n) {
+      redes.forEach(function (r) { n.redes[r].videos.forEach(function (v) { todos.push([n, r, v]); }); });
+      n.dias.forEach(function (d) { dias[d.fecha] = (dias[d.fecha] || 0) + d.vistas; });
+    });
+    todos.sort(function (a, b) { return b[2].vistas - a[2].vistas; });
+    var fechas = Object.keys(dias).sort().slice(-14), max = Math.max.apply(0, fechas.map(function (x) { return dias[x]; }).concat(1));
+    var h = '<section class="gap">' + redes.map(function (r) { var s = 0, c = 0; N.forEach(function (n) { s += n.redes[r].vistas; c += n.redes[r].total; }); return '<div class="card"><small>' + r + '</small><span class="dm">' + num(s) + '</span><small>vistas en ' + c + ' videos</small></div>'; }).join('') + '</section>';
+    if (fechas.length) h += '<section class="card"><h2>Vistas nuevas por día, todas las redes</h2><div class="bars">' + fechas.map(function (x) { return '<div><span>' + corto(dias[x]) + '</span><i style="height:' + (dias[x] / max * 75) + '%"></i><span>' + e(x.slice(8) + '/' + x.slice(5, 7)) + '</span></div>'; }).join('') + '</div></section>';
+    return h + '<section class="card"><h2>Todos nuestros videos, del más visto al menos visto</h2><div class="scroll"><table><thead><tr><th>Video</th><th>Red</th><th class="n">Vistas</th><th class="n">Likes</th><th class="n">Fecha</th></tr></thead><tbody>' +
+      todos.map(function (x) { var v = x[2]; return '<tr><td class="ti"><a target="_blank" rel="noopener" href="' + web(v.url) + '">' + e(v.titulo) + '</a><small>' + e(x[0].nombre) + '</small></td><td>' + x[1] + '</td><td class="n">' + num(v.vistas) + '</td><td class="n">' + num(v.likes) + '</td><td class="n">' + e(v.fecha.split('-').reverse().join('/')) + '</td></tr>'; }).join('') + '</tbody></table></div></section>';
+  }
+
+  function vConexion() {
+    var M = D && D.meta || {}, K = S.motor && S.motor.claves || {}, E = M.errores || [];
+    function tarjeta(id, nombre, estado, texto) {
+      var ok = estado === 'ok', err = /^error/.test(estado || '');
+      return '<section class="card"><div class="head"><h2>' + nombre + '</h2><span class="chip" style="cursor:default"><span class="ping' + (ok ? ' ok' : '') + '"></span>' + (ok ? 'Conectado' : err ? 'Con error' : K[id] ? 'Clave guardada' : 'Falta la clave') + '</span></div><p>' + texto + '</p>' +
+        (err ? '<div class="alert bad" style="margin-top:12px">Respuesta: ' + e(estado.slice(7)) + '</div>' : '') +
+        '<form class="key" data-s="' + id + '"><input type="password" autocomplete="off" aria-label="Clave de ' + nombre + '" placeholder="Pega aquí la clave de ' + nombre + '"' + (S.motor ? '' : ' disabled') + '><button class="btn btn-lime"' + (S.motor ? '' : ' disabled') + '>Probar y guardar</button></form>';
+    }
+    if (NUBE) tarjeta = (function (t) { return function (a, b, c, d) { return t(a, b, c, d).replace(/<form[\s\S]*<\/form>/, ''); }; })(tarjeta);
+    var pie = '<p class="mut" style="margin-top:10px">' + (NUBE ? 'La clave está guardada en los secrets de GitHub.' : S.motor ? 'Se guarda en la carpeta del analista (ralf_analyst/.env). El panel nunca la muestra.' : 'Para guardar la clave, abre el panel con abrir_analista.vbs.') + '</p>';
+    var gh = !NUBE ? '' : '<section class="card"><div class="head"><h2>Botón de actualizar desde el teléfono</h2><span class="chip" style="cursor:default"><span class="ping' + (permiso() ? ' ok' : '') + '"></span>' + (permiso() ? 'Conectado' : 'Falta el permiso') + '</span></div><p>Usa el mismo permiso de GitHub del Hunter y del Multi-Account Hub, con acceso también a ralf_analyst. Se queda en este teléfono.</p>' +
+      '<form class="key" data-s="github"><input type="password" autocomplete="off" aria-label="Permiso de GitHub" placeholder="github_pat_…"><button class="btn btn-lime">Guardar</button></form>' + (permiso() ? '<button type="button" class="btn" id="soltar" style="margin-top:10px">Quitar de este teléfono</button>' : '') + '</section>';
+    return gh + tarjeta('youtube', 'YouTube', D && D.oficial, 'Da los datos exactos de los rivales: suscriptores, likes, fecha y duración. Sin clave, el analista mide los puestos igual.') + pie + '</section>' +
+      tarjeta('meta', 'Instagram y Facebook', M.estado, 'Da las vistas al momento, cuántos segundos se queda la gente, guardados, compartidos y los rivales de Instagram. Sin clave se usan las vistas que trae el Multi-Account Hub.') + pie +
+      (E.length && M.estado === 'ok' ? '<div class="alert warn" style="margin-top:12px"><div><b>Meta no entregó ' + plural(E.length, 'dato', 'datos') + ':</b><ul class="notes">' + E.reduce(function (g, x) { var y = g.filter(function (z) { return z[0] === x.motivo; })[0]; if (y) y[1].push(x.que); else g.push([x.motivo, [x.que]]); return g; }, []).map(function (y) { return '<li>' + e(y[0]) + ': ' + e(y[1].join(', ')) + '.</li>'; }).join('') + '</ul></div></div>' : '') + '</section>' +
+      '<section class="card"><h2>De dónde salen los datos</h2><table><tbody>' +
+      [['Puestos y rivales', 'Búsqueda pública de YouTube, EE. UU.', !!D], ['Nuestros videos de YouTube', 'Multi-Account Hub', !!D], ['Nuestros reels', M.estado === 'ok' ? 'Meta oficial' : 'Multi-Account Hub', !!D], ['Productos en pausa', 'Dropshipping Hunter', D && D.hunter]].map(function (x) { return '<tr><td>' + x[0] + '<br><span class="mut">' + x[1] + '</span></td><td class="n ' + (x[2] ? 'lime' : 'amber') + '">' + (x[2] ? 'Conectado' : 'Sin datos') + '</td></tr>'; }).join('') + '</tbody></table></section>';
+  }
+
+  function pintar() {
+    if (D && !S.p) S.p = D.plan.length ? D.plan[0].id : (N[0] || {}).id;
+    $('sideList').innerHTML = productos('prod');
+    $('cuando').textContent = D ? 'Medido el ' + D.fecha : '';
+    document.querySelectorAll('[data-v]').forEach(function (b) { var on = b.dataset.v === S.v; b.classList.toggle('on', on); if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
+    $('vista').innerHTML = S.v === 'conexion' ? vConexion() : !D ? '<div class="alert warn">Todavía no hay mediciones. Abre el panel con abrir_analista.vbs y pulsa «Actualizar ahora».</div>' : S.v === 'puestos' ? vPuestos() : S.v === 'videos' ? vVideos() : S.v === 'meta' ? vMeta() : S.v === 'mercado' ? vMercado() : vCarrera();
+    if (window.lucide) lucide.createIcons();
+  }
+
+  function aviso(t, cls) { var a = $('aviso'); a.hidden = !t; a.className = 'alert ' + (cls || ''); a.textContent = t || ''; }
+  function api(ruta, datos) {
+    return fetch(ruta, datos ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(datos) } : {}).then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error); return j; }); });
+  }
+  function motor(m) {
+    var antes = S.motor; S.motor = m;
+    $('motor').innerHTML = '<span class="ping' + (m ? ' ok' : '') + '"></span><span>' + (m ? 'Motor en tu PC listo' : 'Motor apagado') + '</span>';
+    var b = $('actualizar'), corre = !!(m && m.corriendo);
+    b.disabled = !m || corre; b.classList.toggle('busy', corre); b.lastElementChild.textContent = corre ? 'Midiendo' : 'Actualizar ahora';
+    if (antes && antes.corriendo && m && !m.corriendo && !m.error) { location.hash = S.v; return location.reload(); }
+    if (m && (m.viejo || !m.claves)) aviso('El panel tiene una versión nueva. Cierra esta pestaña y abre otra vez abrir_analista.vbs.', 'warn');
+    if (m && m.error) aviso(m.error, 'bad');
+    if (S.v === 'conexion' && !!antes !== !!m) pintar();
+    if (corre) setTimeout(revisar, 1500);
+  }
+  function permiso() {
+    try { var c = JSON.parse(localStorage.getItem('hunter_gh_cfg') || 'null'); return localStorage.getItem(LLAVE) || (c && c.token) || ''; } catch (x) { return ''; }
+  }
+  function pintarNube() {
+    var p = permiso(), b = $('actualizar');
+    $('motor').innerHTML = '<span class="ping' + (p ? ' ok' : '') + '"></span><span>' + (p ? 'GitHub listo' : 'GitHub mide solo, 2 veces al día') + '</span>';
+    b.disabled = S.nube; b.classList.toggle('busy', S.nube); b.lastElementChild.textContent = S.nube ? 'Midiendo en GitHub' : 'Actualizar ahora';
+  }
+  function medirEnNube() {
+    if (!permiso()) { S.v = 'conexion'; pintar(); return aviso('Para actualizar desde aquí, pega una sola vez tu permiso de GitHub.', 'warn'); }
+    S.nube = true; pintarNube(); aviso('');
+    fetch('https://api.github.com/repos/' + REPO + '/actions/workflows/centinela_analista.yml/dispatches', { method: 'POST', headers: { Accept: 'application/vnd.github+json', Authorization: 'Bearer ' + permiso(), 'Content-Type': 'application/json' }, body: '{"ref":"main"}' }).then(function (r) {
+      if (!r.ok) throw new Error(r.status === 401 ? 'GitHub no reconoce el permiso. Pega uno nuevo en Conexión.' : r.status === 403 || r.status === 404 ? 'Al permiso de GitHub le falta acceso a ralf_analyst con Actions en lectura y escritura.' : 'GitHub respondió con el código ' + r.status + '.');
+      toast('GitHub está midiendo. Tarda unos minutos.');
+      var fin = Date.now() + 15 * 60000;
+      (function mirar() {
+        setTimeout(function () {
+          fetch('data/panel.js?t=' + Date.now(), { cache: 'no-store' }).then(function (x) { return x.text(); }).catch(function () { return ''; }).then(function (t) {
+            var f = /"fecha_iso": "([^"]+)"/.exec(t);
+            if (f && (!D || f[1] !== D.fecha_iso)) { location.hash = S.v; return location.reload(); }
+            if (Date.now() < fin) return mirar();
+            S.nube = false; pintarNube(); aviso('La medición aún no aparece. Vuelve a abrir el panel en unos minutos.', 'warn');
+          });
+        }, 20000);
+      })();
+    }).catch(function (x) { S.nube = false; pintarNube(); aviso(x.message, 'bad'); });
+  }
+  function revisar() {
+    if (NUBE) { pintarNube(); return Promise.resolve(); }
+    if (location.protocol === 'file:') { motor(null); return Promise.resolve(); }
+    return api('api/estado').then(motor, function () { motor(null); });
+  }
+
+  document.addEventListener('click', function (ev) {
+    var b = ev.target.closest('button'); if (!b) return;
+    if (b.dataset.v) { S.v = b.dataset.v; pintar(); scrollTo(0, 0); }
+    else if (b.dataset.copia) navigator.clipboard.writeText(b.dataset.copia).then(function () { toast('Copiado'); }, function () { toast('El navegador no dejó copiar. Selecciona el texto a mano.'); });
+    else if (b.dataset.p || b.dataset.q) { if (b.dataset.p) { S.p = b.dataset.p; S.q = null; scrollTo(0, 0); } if (b.dataset.q) S.q = b.dataset.q; if (S.v !== 'meta' && S.v !== 'mercado') S.v = 'carrera'; pintar(); }
+    else if (b.dataset.tienda) { S.tienda = b.dataset.tienda; pintar(); }
+    else if (b.id === 'soltar') { try { localStorage.removeItem(LLAVE); } catch (x) {} revisar(); pintar(); }
+    else if (b.dataset.red) { S.red = b.dataset.red; pintar(); }
+    else if (b.id === 'actualizar' && NUBE) medirEnNube();
+    else if (b.id === 'actualizar') { aviso(''); api('api/actualizar', {}).then(motor, function (x) { aviso(x.message, 'bad'); }); }
+    else if (b.id === 'motor') revisar().then(function () { toast(NUBE ? 'GitHub mide solo a las 9:30 a. m. y 9:30 p. m., hora de El Salvador.' : S.motor ? 'El motor está encendido.' : 'Para encenderlo, abre abrir_analista.vbs en la carpeta ralf_analyst.'); });
+  });
+  document.addEventListener('change', function (ev) {
+    if (!ev.target.dataset.k) return;
+    var h = marcas(); if (ev.target.checked) h[ev.target.dataset.k] = 1; else delete h[ev.target.dataset.k];
+    try { localStorage.setItem('analista_hechas', JSON.stringify(h)); } catch (x) { toast('No se pudo guardar la marca.'); }
+  });
+  document.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var f = ev.target.closest('form'), campo = f.querySelector('input'), c = campo.value.trim(); if (!c) return aviso('Pega la clave primero.', 'warn');
+    if (f.dataset.s === 'github') { try { localStorage.setItem(LLAVE, c); } catch (x) { return aviso('El navegador no dejó guardar el permiso.', 'bad'); } aviso(''); toast('Permiso guardado en este teléfono.'); revisar(); return pintar(); }
+    aviso('Probando la clave…', 'warn');
+    api('api/clave', { servicio: f.dataset.s, clave: c }).then(function (m) { campo.value = ''; aviso(''); toast('Clave aceptada. Midiendo con datos oficiales.'); motor(m); }, function (x) { aviso(x.message, 'bad'); });
+  });
+  var v = location.hash.slice(1); if (['carrera', 'meta', 'mercado', 'puestos', 'videos', 'conexion'].indexOf(v) >= 0) S.v = v;
+  pintar(); revisar();
+})();
+</script>
+</body>
+</html>

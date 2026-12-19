@@ -1,0 +1,6 @@
+.env
+.env.*
+__pycache__/
+*.tmp
+logs/
+PEDIDO_PARA_ANTIGRAVITY.md

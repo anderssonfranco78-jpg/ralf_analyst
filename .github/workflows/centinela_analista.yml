@@ -1,0 +1,55 @@
+name: Centinela Analista
+
+on:
+  schedule:
+    # 03:30 y 15:30 UTC = 9:30 p. m. y 9:30 a. m. en El Salvador, lejos de las horas del Multi-Account Hub (mismo cupo de Meta)
+    - cron: '30 3,15 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: centinela-analista
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  medir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: ralf_analyst
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: ralf_analyst
+      # Solo lectura: las mismas carpetas vecinas que hay en la PC.
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ github.repository_owner }}/multi_account_hub
+          path: multi_account_hub
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ github.repository_owner }}/dropshipping_hunter
+          path: dropshipping_hunter
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Medir
+        env:
+          TZ: America/El_Salvador
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          META_GRAPH_ACCESS_TOKEN: ${{ secrets.META_GRAPH_ACCESS_TOKEN }}
+        run: python main.py | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Guardar
+        run: |
+          git config user.name "Centinela Analista"
+          git config user.email "actions@github.com"
+          git add data reporte_analista.md
+          git diff --staged --quiet && exit 0
+          git commit -m "chore(centinela): nueva medicion"
+          git pull --rebase -X theirs origin main
+          git push origin HEAD:main
