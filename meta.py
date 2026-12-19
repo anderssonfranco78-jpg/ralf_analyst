@@ -10,6 +10,8 @@ NOMBRE = "META_GRAPH_ACCESS_TOKEN"
 BASE = "https://graph.facebook.com/v25.0/"
 PERMISOS = ["instagram_basic", "instagram_manage_insights", "pages_show_list", "pages_read_engagement", "read_insights"]
 MAX_REELS = 25
+POR_VUELTA = {"rivales": 9, "hashtag": 3}  # los hashtags son lentos y gastan mucho cupo: se turnan entre mediciones
+CUPO = 50  # desde este % de uso, rivales y hashtags esperan a la próxima medición
 
 
 class Limite(RuntimeError):
@@ -19,16 +21,23 @@ class Limite(RuntimeError):
 USO = {"maximo": 0}
 
 
-def _pedir(ruta, token, **parametros):
+def _anotar_uso(encabezados):
+    """Meta cuenta consultas y también el tiempo que tarda en responder; manda el más alto."""
+    uso = json.loads(encabezados.get("X-App-Usage") or "{}")
+    if uso:
+        USO["maximo"] = max(v for v in uso.values() if isinstance(v, (int, float)))
+
+
+def _pedir(ruta, token, esperas=(25, 60), **parametros):
     """El token viaja en el encabezado, nunca en la dirección. Si Meta tarda, reintenta una vez con más paciencia."""
     req = urllib.request.Request(BASE + ruta + "?" + urllib.parse.urlencode(parametros), headers={"Authorization": f"Bearer {token}"})
-    for espera in (25, 60):
+    for espera in esperas:
         try:
             with urllib.request.urlopen(req, timeout=espera) as r:
-                uso = json.loads(r.headers.get("X-App-Usage") or "{}")
-                USO["maximo"] = max([0] + [v for v in uso.values() if isinstance(v, (int, float))])
+                _anotar_uso(r.headers)
                 return json.loads(r.read())
         except urllib.error.HTTPError as error:
+            _anotar_uso(error.headers)
             try:
                 e = json.loads(error.read())["error"]
                 codigo, motivo = e.get("code"), e["message"]
@@ -38,7 +47,7 @@ def _pedir(ruta, token, **parametros):
                 raise Limite("Meta pidió una pausa por límite de consultas") from None
             raise RuntimeError(motivo[:200]) from None
         except (TimeoutError, urllib.error.URLError):
-            if espera == 60:
+            if espera == esperas[-1]:
                 raise RuntimeError("Meta tardó demasiado en responder") from None
             time.sleep(3)
 
@@ -138,7 +147,7 @@ def hashtag(nombre, ig_id, token, ids):
     """Publicaciones destacadas de un hashtag. Su número se guarda en `ids` para no volver a preguntarlo."""
     if nombre not in ids:
         ids[nombre] = _pedir("ig_hashtag_search", token, user_id=ig_id, q=nombre)["data"][0]["id"]
-    top = _pedir(f"{ids[nombre]}/top_media", token, user_id=ig_id, limit=25, fields="id,caption,permalink,like_count,comments_count").get("data") or []
+    top = _pedir(f"{ids[nombre]}/top_media", token, esperas=(40,), user_id=ig_id, limit=10, fields="id,caption,permalink,like_count,comments_count").get("data") or []
     return [{"pos": i, "titulo": _texto(m.get("caption"))[:140], "url": m.get("permalink") or "", "likes": m.get("like_count"),
              "comentarios": m.get("comments_count")} for i, m in enumerate(top, 1)]
 
@@ -161,6 +170,12 @@ def medir(negocios, radar, token, memoria):
         if fb:
             tareas[1].append((n["id"], "Facebook", f"{n['nombre']} en Facebook", 0.5, lambda fb=fb: facebook(fb, token)))
 
+    # Primero lo que lleva más tiempo sin leerse.
+    turno = set()
+    for etapa in tareas[2:]:
+        viejas = sorted((t for t in etapa if ahora - guardado.get(t[2], {"hora": 0})["hora"] >= t[3] * 3600), key=lambda t: guardado.get(t[2], {"hora": 0})["hora"])
+        turno |= {t[2] for t in viejas[:POR_VUELTA[etapa[0][1]] if etapa else 0]}
+
     def una(t):
         producto, lugar, que, horas, leer = t
         antes = guardado.get(que)
@@ -168,7 +183,7 @@ def medir(negocios, radar, token, memoria):
             return t, antes["datos"], None
         motivo = "Meta pidió una pausa por límite de consultas"
         # Rivales y hashtags paran antes, para dejar cupo al Hub y al bot.
-        if not pausa and (horas < 1 or USO["maximo"] < 70):
+        if not pausa and (horas < 1 or (que in turno and USO["maximo"] < CUPO)):
             try:
                 nuevo = leer()
                 guardado[que] = {"hora": ahora, "datos": nuevo}
@@ -178,7 +193,9 @@ def medir(negocios, radar, token, memoria):
             except Exception as error:
                 motivo = str(error)
         elif not pausa:
-            motivo = "Se dejó para la próxima medición, para no gastar el cupo de Meta"
+            if antes and ahora - antes["hora"] < 4 * 86400:
+                return t, antes["datos"], None
+            motivo = "Le toca en una de las próximas mediciones"
         if antes and ahora - antes["hora"] < 14 * 86400:
             return t, antes["datos"], f"{motivo}. Se muestran los datos del {time.strftime('%d/%m a las %H:%M', time.localtime(antes['hora']))}"
         return t, None, motivo
