@@ -1,39 +1,39 @@
 # Reporte del analista: Ralf & Co.
 
-Búsquedas: 30/12/2026 05:05. Nuestras vistas: 29/12/2026 23:39.
+Búsquedas: 30/12/2026 15:34. Nuestras vistas: 30/12/2026 13:09.
 
-Revisé 27 búsquedas. Salimos en los primeros 5 en 0, en los primeros 10 en 1 y entre los primeros 40 en 4.
+Revisé 27 búsquedas. Salimos en los primeros 5 en 0, en los primeros 10 en 1 y entre los primeros 40 en 5.
 
 ## Qué hacer primero
 
-1. **LuxeWeave Pro™**, `fabric shaver`: Se puede entrar: el puesto 10 lo tiene un video con 342 vistas y el tuyo tiene 713. Ahí no te frenan las vistas. Prueba otro video con “fabric shaver” y el gancho de abajo.
-2. **SteamFur Pro™**, `steam brush for cats`: Se puede entrar: el puesto 9 lo tiene un video con 184 vistas y el tuyo tiene 1,545. Ahí no te frenan las vistas. Prueba otro video con “steam brush for cats” y el gancho de abajo.
-3. **BabyHalo Pro™**, `electric baby nail file`: Cambia el título de “Sharp Baby Nails Scratching? Gentle Electric Nail File #shorts” para que empiece con “electric baby nail file”. Es gratis y toma un minuto.
-4. **AeroForce X3™**, `cordless air duster`: Ningún título tuyo habla de esto. Publica un video que se llame “Cordless Air Duster vs Canned Air”.
-5. **UltraSmile Pro™**, `ultrasonic tooth cleaner`: Te faltan 159,278 vistas para igualar al video típico del top 10. Publica otro video con “ultrasonic tooth cleaner” y abre con el gancho de abajo.
+1. **BabyHalo Pro™**, `electric baby nail file`: Cambia el título de “Sharp Baby Nails Scratching? Gentle Electric Nail File #shorts” para que empiece con “electric baby nail file”. Es gratis y toma un minuto.
+2. **SteamFur Pro™**, `steam brush for cats`: Se puede entrar: el puesto 8 lo tiene un video con 184 vistas y el tuyo tiene 1,545. Ahí no te frenan las vistas. Prueba otro video con “steam brush for cats” y el gancho de abajo.
+3. **LuxeWeave Pro™**, `fabric shaver`: Te faltan 7,451 vistas para igualar al video típico del top 10. Publica otro video con “fabric shaver” y abre con el gancho de abajo.
+4. **UltraSmile Pro™**, `ultrasonic tooth cleaner`: Te faltan 248,277 vistas para igualar al video típico del top 10. Publica otro video con “ultrasonic tooth cleaner” y abre con el gancho de abajo.
+5. **AeroForce X3™**, `cordless air duster`: Ningún título tuyo habla de esto. Publica un video que se llame “Cordless Air Duster vs Canned Air”.
 
 ## SteamFur Pro™
 
-YouTube: 49,212 vistas, 9 videos · Instagram: 437 vistas, 8 videos · Facebook: 715 vistas, 8 videos
+YouTube: 49,224 vistas, 9 videos · Instagram: 437 vistas, 8 videos · Facebook: 715 vistas, 8 videos
 
 **Empieza por:** `steam brush for cats`
 
 - **Título:** Steam Brush for Cats: Watch the Loose Fur Lift Off
 - **Primeros 2 segundos:** Primer plano: el cepillo ya está soltando vapor y sale una capa de pelo entera.
 - **Texto en pantalla:** All this fur. One brush.
-- **Palabras que usan los de arriba y nosotros no:** pet, remove, fur, clothes, catgrooming
+- **Palabras que usan los de arriba y nosotros no:** pet, remove, brushing
 
 | Búsqueda | Nosotros | Primer lugar | Vistas típicas del top 10 |
 |---|---|---|---|
-| steam brush for cats | puesto 13 | [✅5 Best Steam Brushes for Dogs & Cats in 2026 / Best Pet Steam Grooming Brushes](https://www.youtube.com/watch?v=ooX1t2nQUOo) (1,046) | 33,878 |
-| how to remove cat hair | fuera de los 40 | [This is the best and fastest way to remove pet hair! I use this everywhere #cleaning #petbrush #cat](https://www.youtube.com/watch?v=sdNKcmKzcko) (389,922,096) | 326,169 |
-| cat shedding brush | fuera de los 40 | [The BEST de-shedding brush / Must have for pet owners!](https://www.youtube.com/watch?v=ycaPHaHAjes) (490,634) | 439,715 |
+| steam brush for cats | puesto 22 | [My Cat Tries The Viral Steam Cat Brush / The Dodo](https://www.youtube.com/watch?v=bFgsR8xpyOw) (188,326) | 31,455 |
+| how to remove cat hair | fuera de los 40 | [This is the best and fastest way to remove pet hair! I use this everywhere #cleaning #petbrush #cat](https://www.youtube.com/watch?v=sdNKcmKzcko) (389,923,055) | 198,698 |
+| cat shedding brush | fuera de los 40 | [The BEST de-shedding brush / Must have for pet owners!](https://www.youtube.com/watch?v=ycaPHaHAjes) (490,683) | 439,747 |
 
 **Instagram** (reel típico: 31 vistas, puesto 4 de 7 entre nuestros productos)
 
 - Edita la descripción de “Watch the whole fur layer peel off in ONE clean piece. 😻 Add water, tu…” y pon “steam brush for cats” en la primera línea. Ninguno de tus reels empieza con las frases que medimos.
 - En “Harsh wire brushes ❌ vs gentle mist & soft silicone ✅ Your cat actuall…”, 72 de cada 100 se van en los primeros 3 segundos. Abre el próximo con: primer plano: el cepillo ya está soltando vapor y sale una capa de pelo entera.
-- El reel típico de tus rivales tiene 329 vistas y el tuyo 31. Te faltan 298 para alcanzarlos.
+- El reel típico de tus rivales tiene 410 vistas y el tuyo 31. Te faltan 379 para alcanzarlos.
 - Repite la fórmula de tu mejor reel, “Watch the whole fur layer peel off in ONE clean piece. 😻 Add water, tu…”: tiene 129 vistas y tu reel típico 31.
 - “Tired of pet hair flying everywhere when brushing? Comment LINK and I'…” suma menos vistas aquí (1) que en Facebook (118). Abre esta publicación y confirma que esté visible para todos.
 
@@ -50,26 +50,26 @@ YouTube: 49,212 vistas, 9 videos · Instagram: 437 vistas, 8 videos · Facebook:
 
 ## UltraSmile Pro™
 
-YouTube: 971 vistas, 8 videos · Instagram: 447 vistas, 8 videos · Facebook: 289 vistas, 8 videos
+YouTube: 973 vistas, 8 videos · Instagram: 447 vistas, 8 videos · Facebook: 289 vistas, 8 videos
 
 **Empieza por:** `ultrasonic tooth cleaner`
 
 - **Título:** Ultrasonic Tooth Cleaner: What's in the Box and How It Works
 - **Primeros 2 segundos:** La punta vibrando sobre una gota de agua, muy de cerca.
 - **Texto en pantalla:** Watch the tip vibrate
-- **Palabras que usan los de arriba y nosotros no:** dentist, teeth, cleaning, toothbrush, tartar, kit, electric
+- **Palabras que usan los de arriba y nosotros no:** dentist, cleaning, teeth, toothbrush, like, clean
 
 | Búsqueda | Nosotros | Primer lugar | Vistas típicas del top 10 |
 |---|---|---|---|
-| ultrasonic tooth cleaner | fuera de los 40 | [TopSmile Ultrasonic Tooth Cleaner Review 2024 Real Customer Results](https://www.youtube.com/watch?v=atb7pRfHBZ8) (22,235) | 159,500 |
-| electric teeth cleaner at home | fuera de los 40 | [At-home teeth cleaning kit to help remove that tartar & plaque 🦷](https://www.youtube.com/watch?v=jwrIETrgnuA) (14,046) | 254,678 |
-| ultrasonic tooth cleaner review | fuera de los 40 | [Tartar and plaque removal tool. I especially like the light on this thing.](https://www.youtube.com/watch?v=5KHvWi9pgZE) (441,284) | 175,095 |
+| ultrasonic tooth cleaner | fuera de los 40 | [Ultrasonic Tooth Cleaner Warning](https://www.youtube.com/watch?v=UYhaZp84tio) (413,309) | 248,499 |
+| electric teeth cleaner at home | fuera de los 40 | [Tartar and plaque removal tool. I especially like the light on this thing.](https://www.youtube.com/watch?v=5KHvWi9pgZE) (442,045) | 1,651,902 |
+| ultrasonic tooth cleaner review | fuera de los 40 | [Ultrasonic Tooth Cleaner Warning](https://www.youtube.com/watch?v=UYhaZp84tio) (413,309) | 140,177 |
 
 **Instagram** (reel típico: 28 vistas, puesto 5 de 7 entre nuestros productos)
 
 - Edita la descripción de “Keep your smile feeling ultra-smooth between cleanings. ✨ Ultrasonic v…” y pon “ultrasonic tooth cleaner” en la primera línea. Ninguno de tus reels empieza con las frases que medimos.
 - En “Coffee lovers know the struggle. Keep your smile feeling fresh and cle…”, 89 de cada 100 se van en los primeros 3 segundos. Abre el próximo con: la punta vibrando sobre una gota de agua, muy de cerca.
-- El reel típico de tus rivales tiene 3,660 vistas y el tuyo 28. Te faltan 3,632 para alcanzarlos.
+- El reel típico de tus rivales tiene 4,886 vistas y el tuyo 28. Te faltan 4,858 para alcanzarlos.
 - Repite la fórmula de tu mejor reel, “Keep your smile feeling ultra-smooth between cleanings. ✨ Ultrasonic v…”: tiene 133 vistas y tu reel típico 28.
 
 **Facebook** (reel típico: 10 vistas, puesto 4 de 7 entre nuestros productos)
@@ -88,20 +88,20 @@ YouTube: 971 vistas, 8 videos · Instagram: 447 vistas, 8 videos · Facebook: 28
 
 El Hunter recomienda pausar la promoción de este producto (no borrarlo de la tienda).
 
-YouTube: 1,496 vistas, 8 videos · Instagram: 471 vistas, 8 videos · Facebook: 457 vistas, 8 videos
+YouTube: 1,503 vistas, 8 videos · Instagram: 471 vistas, 8 videos · Facebook: 458 vistas, 8 videos
 
 **Empieza por:** `inflatable back brace`
 
 - **Título:** Inflatable Back Brace: Watch It Expand in Seconds
 - **Primeros 2 segundos:** La faja puesta, creciendo con el primer bombeo.
 - **Texto en pantalla:** Watch it grow
-- **Palabras que usan los de arriba y nosotros no:** relief, posture
+- **Palabras que usan los de arriba y nosotros no:** posture, relief
 
 | Búsqueda | Nosotros | Primer lugar | Vistas típicas del top 10 |
 |---|---|---|---|
-| inflatable back brace | puesto 7 | [Review of Decompression Back Belt,Spinal Air Traction Belt for Lower Back Pain Relief](https://www.youtube.com/watch?v=M_1B5LQ36kg) (34,134) | 29,346 |
-| lumbar decompression belt | puesto 23 | [What is a Lumbar Decompression Belt and How Can it Help Relieve Back Pain](https://www.youtube.com/watch?v=7c4Sq19aA8k) (81,684) | 57,909 |
-| back support belt for sitting | fuera de los 40 | [Back Pain? Should You Wear A Back Brace? 5 Rules to Follow](https://www.youtube.com/watch?v=PjwQiRKOGL8) (378,545) | 75,723 |
+| inflatable back brace | puesto 6 | [Inflatable Back Brace](https://www.youtube.com/watch?v=ktUr-sZ5VlE) (790) | 4,571 |
+| lumbar decompression belt | puesto 21 | [DR-HO'S 2-in-1 Decompression Back Belt: Introduction](https://www.youtube.com/watch?v=kKUbnQhXM9w) (263,879) | 29,357 |
+| back support belt for sitting | fuera de los 40 | [Secrets of wearing a BACK BRACE 💥 What to Avoid 💥](https://www.youtube.com/watch?v=eFZ3mRIGV18) (8,936) | 76,127 |
 
 **Instagram** (reel típico: 52 vistas, puesto 2 de 7 entre nuestros productos)
 
@@ -110,10 +110,10 @@ YouTube: 1,496 vistas, 8 videos · Instagram: 471 vistas, 8 videos · Facebook: 
 - Repite la fórmula de tu mejor reel, “Elastic back braces only squeeze your waist — vertical air columns phy…”: tiene 120 vistas y tu reel típico 52.
 - “Tight lower back after long hours sitting or standing? Pump in gentle…” suma menos vistas aquí (4) que en Facebook (99). Abre esta publicación y confirma que esté visible para todos.
 
-**Facebook** (reel típico: 44 vistas, puesto 3 de 7 entre nuestros productos)
+**Facebook** (reel típico: 45 vistas, puesto 3 de 7 entre nuestros productos)
 
 - Edita la descripción de “Tight lower back after long hours sitting or standing? Pump in gentle…” y pon “inflatable back brace” en la primera línea. Ninguno de tus reels empieza con las frases que medimos.
-- Repite la fórmula de tu mejor reel, “Tight lower back after long hours sitting or standing? Pump in gentle…”: tiene 99 vistas y tu reel típico 44.
+- Repite la fórmula de tu mejor reel, “Tight lower back after long hours sitting or standing? Pump in gentle…”: tiene 99 vistas y tu reel típico 45.
 
 **Mercado**
 
@@ -130,13 +130,13 @@ YouTube: 4,162 vistas, 8 videos · Instagram: 309 vistas, 8 videos · Facebook: 
 - **Título:** Cordless Air Duster vs Canned Air
 - **Primeros 2 segundos:** Lata de aire comprimido a la izquierda, aparato a la derecha, los dos soplando.
 - **Texto en pantalla:** Can vs. jet fan
-- **Palabras que usan los de arriba y nosotros no:** air, duster, wolfbox, turbo, powerful, compressed, cleaner, gadgets
+- **Palabras que usan los de arriba y nosotros no:** air, turbo, duster, clean, wolfbox, powerful
 
 | Búsqueda | Nosotros | Primer lugar | Vistas típicas del top 10 |
 |---|---|---|---|
-| cordless air duster | fuera de los 40 | [Are Wolfbox air dusters really the best? Testing the MF100 and MF50](https://www.youtube.com/watch?v=qKxfMzO-uPQ) (333,030) | 85,741 |
-| mini jet fan | fuera de los 40 | [Unboxing review mini jet fan(mini air blower) Price less than 25 usd](https://www.youtube.com/watch?v=gDRKwSv80Vw) (16,812) | 319,219 |
-| keyboard cleaner blower | fuera de los 40 | [I bought a super duster to clean my PC.. #carterpcs #tech #gamingpc #gadgets #cleaninghacks](https://www.youtube.com/watch?v=mLiMX9-QRHo) (1,652,373) | 391,888 |
+| cordless air duster | fuera de los 40 | [Best Turbo Fan I’ve Ever Tested! Not Even Close!](https://www.youtube.com/watch?v=O4igHi6AYC0) (1,496,358) | 414,310 |
+| mini jet fan | fuera de los 40 | [Crazy Powerful Turbo Jet Fan! 🔥](https://www.youtube.com/watch?v=D6LcDtfEMfI) (2,424,531) | 429,050 |
+| keyboard cleaner blower | fuera de los 40 | [I bought a super duster to clean my PC.. #carterpcs #tech #gamingpc #gadgets #cleaninghacks](https://www.youtube.com/watch?v=mLiMX9-QRHo) (1,655,280) | 1,199,074 |
 
 **Instagram** (reel típico: 27 vistas, puesto 6 de 7 entre nuestros productos)
 
@@ -157,20 +157,20 @@ YouTube: 4,162 vistas, 8 videos · Instagram: 309 vistas, 8 videos · Facebook: 
 
 ## BabyHalo Pro™
 
-YouTube: 21,425 vistas, 9 videos · Instagram: 1,359 vistas, 8 videos · Facebook: 698 vistas, 8 videos
+YouTube: 21,445 vistas, 9 videos · Instagram: 1,359 vistas, 8 videos · Facebook: 698 vistas, 8 videos
 
 **Empieza por:** `electric baby nail file`
 
 - **Título:** Electric Baby Nail File: How It Works
 - **Primeros 2 segundos:** La lima girando sobre la yema del dedo de un adulto, sin hacer daño.
 - **Texto en pantalla:** I tested it on me first
-- **Palabras que usan los de arriba y nosotros no:** cut, viral, momcozy
+- **Palabras que usan los de arriba y nosotros no:** cut
 
 | Búsqueda | Nosotros | Primer lugar | Vistas típicas del top 10 |
 |---|---|---|---|
-| electric baby nail file | fuera de los 40 | [Easy way to trim your baby’s nails](https://www.youtube.com/watch?v=j9k8BaMHxIY) (988) | 25,591 |
-| how to cut newborn nails | fuera de los 40 | [How To Cut Baby Nails / Tips For Dads](https://www.youtube.com/watch?v=KXx4xdIRNYo) (60,255) | 43,416 |
-| baby nail trimmer | fuera de los 40 | [FANSIDI Baby Nail Trimmer Review - Does It Really Work?](https://www.youtube.com/watch?v=XrvVebngIME) (9,316) | 331,977 |
+| electric baby nail file | puesto 19 | [FANSIDI Baby Nail Trimmer Review - Does It Really Work?](https://www.youtube.com/watch?v=XrvVebngIME) (9,326) | 102,229 |
+| how to cut newborn nails | fuera de los 40 | [How Can I Safely Cut My Baby’s Nails? Try the Baby Nail Scissors Set!#Shorts](https://www.youtube.com/watch?v=OWV5EPwbC4s) (1,259,645) | 73,459 |
+| baby nail trimmer | fuera de los 40 | [The best tool to trim baby's nails #shorts #baby](https://www.youtube.com/watch?v=LYZp2gFloWw) (7,096,548) | 110,806 |
 
 **Instagram** (reel típico: 184 vistas, puesto 1 de 7 entre nuestros productos)
 
@@ -192,20 +192,20 @@ YouTube: 21,425 vistas, 9 videos · Instagram: 1,359 vistas, 8 videos · Faceboo
 
 ## LuxeWeave Pro™
 
-YouTube: 2,583 vistas, 8 videos · Instagram: 217 vistas, 8 videos · Facebook: 89 vistas, 8 videos
+YouTube: 2,589 vistas, 8 videos · Instagram: 217 vistas, 8 videos · Facebook: 90 vistas, 8 videos
 
 **Empieza por:** `fabric shaver`
 
 - **Título:** Fabric Shaver on an Old Sweater: One Pass
 - **Primeros 2 segundos:** Suéter lleno de bolitas con una franja ya limpia en el medio.
 - **Texto en pantalla:** Same sweater. One pass.
-- **Palabras que usan los de arriba y nosotros no:** lint, remove, remover, clothes, lintremover, winter
+- **Palabras que usan los de arriba y nosotros no:** lint, remove, remover, clothes
 
 | Búsqueda | Nosotros | Primer lugar | Vistas típicas del top 10 |
 |---|---|---|---|
-| fabric shaver | fuera de los 40 | [Depilling Advice & Tools Recommendations](https://www.youtube.com/watch?v=m0xqKXx3Ywg) (5,290,449) | 3,401 |
-| lint remover for clothes | fuera de los 40 | [Depilling Advice & Tools Recommendations](https://www.youtube.com/watch?v=m0xqKXx3Ywg) (5,290,449) | 82,473 |
-| how to remove pilling from sweaters | fuera de los 40 | [The ONLY Way I'd Remove Pilling From My Sweaters / 9 Methods Tested](https://www.youtube.com/watch?v=7Q71bAqM0rg) (33,128) | 58,396 |
+| fabric shaver | fuera de los 40 | [Depilling Advice & Tools Recommendations](https://www.youtube.com/watch?v=m0xqKXx3Ywg) (5,291,145) | 8,164 |
+| lint remover for clothes | fuera de los 40 | [Depilling Advice & Tools Recommendations](https://www.youtube.com/watch?v=m0xqKXx3Ywg) (5,291,145) | 37,011 |
+| how to remove pilling from sweaters | fuera de los 40 | [How to Get Rid of Pilling on Sweaters & Clothes!! (My Fave Depilling Tool)](https://www.youtube.com/watch?v=DrFErdCyyLU) (70,443) | 58,657 |
 
 **Instagram** (reel típico: 7 vistas, puesto 7 de 7 entre nuestros productos)
 
@@ -227,20 +227,20 @@ YouTube: 2,583 vistas, 8 videos · Instagram: 217 vistas, 8 videos · Facebook: 
 
 El Hunter recomienda pausar la promoción de este producto (no borrarlo de la tienda).
 
-YouTube: 5,532 vistas, 9 videos · Instagram: 486 vistas, 8 videos · Facebook: 108 vistas, 8 videos
+YouTube: 5,534 vistas, 9 videos · Instagram: 487 vistas, 8 videos · Facebook: 108 vistas, 8 videos
 
 **Empieza por:** `solar firefly lights`
 
 - **Título:** Solar Firefly Lights at Night: Real Garden Look
 - **Primeros 2 segundos:** Jardín oscuro y las luces encendiéndose y moviéndose con el viento.
 - **Texto en pantalla:** Wait for the wind
-- **Palabras que usan los de arriba y nosotros no:** outdoor, diy, light, string
+- **Palabras que usan los de arriba y nosotros no:** outdoor, string, make, light, magical
 
 | Búsqueda | Nosotros | Primer lugar | Vistas típicas del top 10 |
 |---|---|---|---|
-| solar firefly lights | puesto 20 | [Make Your Yard MAGICAL With These Solar Firefly Lights ✨ #musthave](https://www.youtube.com/watch?v=_AJXoZo0Psw) (1,817) | 53,426 |
-| backyard lighting ideas | fuera de los 40 | [PLANTER STRING LIGHTS using…Closet Rods?? 💡 #diy #patio](https://www.youtube.com/watch?v=twFMZYha-G0) (235,197) | 122,746 |
-| solar garden lights | fuera de los 40 | [Solar Landscape Lights - Pro Tip / DIY Landscaping](https://www.youtube.com/watch?v=pNQn1XT8LtI) (48,770) | 82,222 |
+| solar firefly lights | puesto 21 | [Make Your Yard MAGICAL With These Solar Firefly Lights ✨ #musthave](https://www.youtube.com/watch?v=_AJXoZo0Psw) (1,817) | 53,482 |
+| backyard lighting ideas | fuera de los 40 | [PLANTER STRING LIGHTS using…Closet Rods?? 💡 #diy #patio](https://www.youtube.com/watch?v=twFMZYha-G0) (235,280) | 68,251 |
+| solar garden lights | fuera de los 40 | [6 Best Solar Garden Lights 2026](https://www.youtube.com/watch?v=l746yYKIfAI) (6,316) | 34,891 |
 
 **Instagram** (reel típico: 36 vistas, puesto 3 de 7 entre nuestros productos)
 
@@ -270,13 +270,13 @@ YouTube: 0 vistas, 0 videos · Instagram: 0 vistas, 0 videos · Facebook: 0 vist
 - **Título:** How to Clean Outside Windows From Inside
 - **Primeros 2 segundos:** Ventana alta vista desde adentro y la pieza de afuera moviéndose sola.
 - **Texto en pantalla:** No ladder
-- **Palabras que usan los de arriba y nosotros no:** window, clean, cleaning, windows, cleaner, glass, magnetic, double
+- **Palabras que usan los de arriba y nosotros no:** window, clean, cleaning, windows, cleaner, magnetic, glass, pro
 
 | Búsqueda | Nosotros | Primer lugar | Vistas típicas del top 10 |
 |---|---|---|---|
-| how to clean outside windows | fuera de los 40 | [How To Clean Windows Like a PRO / 5 TIPS](https://www.youtube.com/watch?v=KjlsEZvdyg0) (477,216) | 79,944 |
-| double sided window cleaner | fuera de los 40 | [1️⃣ Clean both sides easily Double Side Magnetic Window Cleaner Brush Tool ( # 2121 )](https://www.youtube.com/watch?v=TK9xrNzhCqM) (57,273,726) | 447,028 |
-| magnetic window cleaner | fuera de los 40 | [Review of Magnetic Window Cleaner, Double Sided Glass Cleaner, Plastic Dual-Side Home Window Glass](https://www.youtube.com/watch?v=b_63y_L3QRU) (43,966) | 321,464 |
+| how to clean outside windows | fuera de los 40 | [How To Clean Windows Like a PRO / 5 TIPS](https://www.youtube.com/watch?v=KjlsEZvdyg0) (477,567) | 285,106 |
+| double sided window cleaner | fuera de los 40 | [Windshield "WOW" Magnetic Window Cleaner](https://www.youtube.com/watch?v=fQf6cxEsB0M) (33,729) | 472,422 |
+| magnetic window cleaner | fuera de los 40 | [Review of Magnetic Window Cleaner, Double Sided Glass Cleaner, Plastic Dual-Side Home Window Glass](https://www.youtube.com/watch?v=b_63y_L3QRU) (43,989) | 251,236 |
 
 **Instagram** (reel típico: 0 vistas)
 
@@ -303,13 +303,13 @@ YouTube: 0 vistas, 0 videos · Instagram: 0 vistas, 0 videos · Facebook: 0 vist
 - **Título:** Mandoline Slicer With Hand Guard: Quick Demo
 - **Primeros 2 segundos:** Rodajas parejas de papa cayendo rápido en el recipiente.
 - **Texto en pantalla:** Same slice every time
-- **Palabras que usan los de arriba y nosotros no:** onion, vegetable, chopper, slicer, mandoline, dice, dicer, hand
+- **Palabras que usan los de arriba y nosotros no:** onion, vegetable, chopper, dice, mandoline, press, hand, dicer
 
 | Búsqueda | Nosotros | Primer lugar | Vistas típicas del top 10 |
 |---|---|---|---|
-| mandoline slicer | fuera de los 40 | [Equipment Expert's Guide to Mandolines](https://www.youtube.com/watch?v=xNY7-dDRVdk) (425,211) | 305,097 |
-| vegetable chopper | fuera de los 40 | [How to Choose the Best Vegetable Chopper for Your Needs? / Time-SavingTool for Effortless Cooking](https://www.youtube.com/watch?v=fVevfwqB74k) (970,899) | 796,276 |
-| how to dice an onion fast | fuera de los 40 | [How To Dice Onions](https://www.youtube.com/watch?v=Z2GbubIj2Uo) (13,716,549) | 4,365,022 |
+| mandoline slicer | fuera de los 40 | [If mandolines make you nervous... you need this! 😲🥔🥒](https://www.youtube.com/watch?v=YGj769d4jtE) (86,613) | 37,777 |
+| vegetable chopper | fuera de los 40 | [The Best Vegetable Chopper I've Ever Tried](https://www.youtube.com/watch?v=8PQYmw4aoK0) (56,918) | 529,002 |
+| how to dice an onion fast | fuera de los 40 | [How To Dice Onions](https://www.youtube.com/watch?v=Z2GbubIj2Uo) (13,721,343) | 4,388,181 |
 
 **Instagram** (reel típico: 0 vistas)
 
